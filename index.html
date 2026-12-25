@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AB Wedding Invitation</title>
+<meta name="description" content="You are warmly invited to celebrate the wedding of Akhil &amp; Durga, 11 February 2027, Vizianagaram.">
+<meta property="og:title" content="AB Wedding Invitation">
+<meta property="og:description" content="You are warmly invited to celebrate the wedding of Akhil &amp; Durga, 11 February 2027.">
+<meta name="theme-color" content="#FBF8F4">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#FBF8F4; --ink:#3D3957; --ink-soft:#5E5A78; --muted:#8A839B;
+  --gold:#B08A45; --gold-deep:#8C6A2B; --gold-soft:#D8BF8A;
+  --blush:#EDB8C0; --lavender:#CFC4E4; --peach:#F4CDB0; --sage:#B5CDB7;
+  --line:#EADFD6;
+  --script:"Pinyon Script",cursive;
+  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
+  --caps:"Cormorant SC","Cormorant Garamond",Garamond,serif;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--ink);overflow-x:hidden;
+  font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;
+  background-color:var(--paper)}
+/* The floral artwork belongs to the envelope cover only. It is rebuilt for every
+   screen shape: the blurred picture stretches to fill the window as soft washes, the
+   flower corners are drawn on top at true proportions, and the gold frame is redrawn
+   around the edges, so the artwork always fills the screen without extra white space. */
+:root{--H:100vh;--pw:100vw;--ph:var(--H);--u:min(calc(var(--H)/1344),calc(100vw/756))}
+@supports (height:100dvh){:root{--H:100dvh}}
+body.locked{overflow:hidden;height:100%}
+main{position:relative;z-index:2;overflow:hidden}
+.wrap{max-width:680px;margin:0 auto;padding-inline:20px;position:relative;z-index:2}
+h2{font-family:var(--caps);font-weight:500;font-size:clamp(2rem,7vw,2.7rem);letter-spacing:.1em;margin:0;color:var(--ink);line-height:1.15}
+.eyebrow{font-family:var(--caps);font-weight:500;font-size:.92rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0}
+.ornament{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:14px 0}
+.ornament::before,.ornament::after{content:"";height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent)}
+.ornament span{font-size:.8rem}
+section{position:relative;padding-block:72px;text-align:center}
+/* section backdrops: flower-free paper, with the flower cluster as its own layer that sways */
+.art-a,.art-b{overflow:hidden;background:#FBF8F4 0 0/1344px auto repeat}
+.art-a{background-image:url('paper-a.jpg')}
+.art-b{background-image:url('paper-b.jpg')}
+.art-a>*,.art-b>*{position:relative;z-index:1}
+.art-a::after,.art-b::after{content:"";position:absolute;z-index:0;pointer-events:none;width:clamp(100px,17vw,290px);
+  background:no-repeat 0 0/100% 100%;will-change:transform;animation:sway2 8s ease-in-out infinite alternate}
+.art-a::after{right:0;bottom:0;aspect-ratio:464/476;background-image:url('flower-a.png');transform-origin:100% 100%}
+.art-b::after{left:0;top:6%;aspect-ratio:480/490;background-image:url('flower-b.png');transform-origin:0 50%;animation-duration:9.5s;animation-delay:-3s}
+@keyframes sway2{from{transform:rotate(-2.5deg) scale(1.03)}to{transform:rotate(2.5deg) scale(1.03)}}
+@media (max-width:700px){.art-a::after,.art-b::after{width:110px;opacity:.55}}
+a{color:inherit}
+
+
+/* gold foil animated text */
+.foil{background:linear-gradient(100deg,#8C6A2B 0%,#C9A45E 20%,#9E7A36 38%,#EFD9A0 50%,#9E7A36 62%,#C9A45E 80%,#8C6A2B 100%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s linear infinite}
+@keyframes foil{from{background-position:120% 0}to{background-position:-160% 0}}
+
+/* simple gold monogram roundel, text-based (no external image) */
+.mono{display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;margin:0 auto;position:relative;
+  border:1.5px solid var(--gold); font-family:var(--script); font-size:2.1rem; line-height:1}
+.mono::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold-soft);border-radius:50%}
+.mono b{font-weight:400}
+
+/* ================= Envelope cover ================= */
+html.intro-lock,body.intro-lock{overflow:hidden;height:100%}
+#envelope-screen{position:fixed;inset:0;z-index:50;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--ph)*.035);
+  padding:calc(var(--ph)*.05) calc(var(--pw)*.08);
+  background:#FBF6F4;
+  transition:opacity 1s ease,visibility 1s,transform 1.2s cubic-bezier(.5,0,.2,1)}
+.env-art{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.env-art::before{content:"";position:absolute;inset:-40px;
+  background:url('bg-floral-wash.jpg') 0 0/100% 100% no-repeat;filter:blur(60px) saturate(1.15)}
+/* flower corners sway gently, pivoting from the screen corner they grow out of */
+.env-flower{position:absolute;background-size:100% 100%;background-repeat:no-repeat;will-change:transform;
+  animation:sway 7s ease-in-out infinite alternate}
+.fl-tl{top:0;left:0;width:calc(420*var(--u));height:calc(440*var(--u));background-image:url('corner-tl.png');transform-origin:0 0}
+.fl-bl{bottom:0;left:0;width:calc(420*var(--u));height:calc(464*var(--u));background-image:url('corner-bl.png');transform-origin:0 100%;animation-duration:8.5s;animation-delay:-3s}
+.fl-br{bottom:0;right:0;width:calc(330*var(--u));height:calc(404*var(--u));background-image:url('corner-br.png');transform-origin:100% 100%;animation-duration:9.5s;animation-delay:-5s}
+@keyframes sway{from{transform:rotate(-1.8deg) scale(1.03)}to{transform:rotate(1.8deg) scale(1.03)}}
+.env-frame{position:absolute;inset:calc(29*var(--u));z-index:1;pointer-events:none;border:1px solid rgba(176,138,69,.5);
+  outline:1px solid rgba(176,138,69,.3);outline-offset:calc(-8*var(--u))}
+#envelope-screen.gone{opacity:0;visibility:hidden;transform:scale(1.05);pointer-events:none}
+.env-top{position:relative;z-index:2;text-align:center;display:grid;gap:4px}
+.env-top .eyebrow{color:var(--gold-deep);letter-spacing:.3em;font-size:min(.92rem,calc(var(--pw)*.034))}
+.env-top .names{font-family:var(--script);font-size:min(4.2rem,calc(var(--pw)*.11),calc(var(--ph)*.08));line-height:1.1;margin:0;padding-inline:.2em}
+.env-top .meta{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--caps);font-weight:500;font-size:min(1rem,calc(var(--pw)*.036));letter-spacing:.22em;color:var(--ink-soft);margin:0}
+.env-top .meta i{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);display:inline-block}
+
+.env-stage{position:relative;z-index:2}
+.envelope{--env:min(calc(var(--pw)*.76),calc(var(--ph)*.4),300px);position:relative;width:var(--env);height:var(--env);margin:0 auto;cursor:pointer;
+  filter:drop-shadow(0 20px 30px rgba(110,80,100,.22));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.envelope.opened{animation:none}
+.envelope-back{position:absolute;inset:0;border-radius:10px;overflow:hidden;z-index:2;
+  background:linear-gradient(160deg,#FBF4E8,#F1E3CF)}
+.flap{position:absolute;inset:0;overflow:hidden}
+.flap-right{clip-path:polygon(100% 0,100% 100%,50% 50%);background:linear-gradient(135deg,#F6ECDC,#EEDFC6);z-index:3}
+.flap-bottom{clip-path:polygon(0 100%,100% 100%,50% 50%);background:linear-gradient(135deg,#F3E8D8,#EADAC0);z-index:3}
+.flap-left{clip-path:polygon(0 0,0 100%,50% 50%);background:linear-gradient(135deg,#F6ECDC,#EEDFC6);z-index:3}
+.invitation-card{position:absolute;left:14px;right:14px;top:14px;bottom:14px;z-index:1;
+  background:#FFFDF8;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:16px;box-sizing:border-box;box-shadow:0 4px 14px rgba(90,70,50,.12);
+  transition:transform 1s cubic-bezier(.4,0,.2,1) .5s,z-index 0s linear .6s}
+.invitation-card .l-small{font-family:var(--caps);font-weight:500;font-size:min(.68rem,calc(var(--env)*.036));letter-spacing:.2em;text-transform:uppercase;color:#8A7B63;margin:0}
+.invitation-card .l-script{font-family:var(--script);font-size:min(2.1rem,calc(var(--env)*.112));color:var(--ink);margin:6px 0}
+.flap-top{clip-path:polygon(0 0,100% 0,50% 50%);transform-origin:top center;background:linear-gradient(160deg,#F9F2E4,#EFDEC4);
+  transition:transform .9s cubic-bezier(.4,0,.2,1),z-index 0s linear .45s;z-index:4}
+.envelope.opened .flap-top{transform:rotateX(180deg);z-index:1}
+.envelope.opened .invitation-card{z-index:6;transform:translateY(-36px) scale(1.04)}
+.seal-wrap{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:5;
+  filter:drop-shadow(0 5px 7px rgba(90,60,20,.35));transition:opacity .4s ease}
+.seal-half{position:absolute;inset:0;background:url('seal.png') center/100% 100% no-repeat;
+  transition:transform .8s cubic-bezier(.4,0,.6,1),opacity .8s ease}
+.seal-half.l{clip-path:polygon(0 0,50% 0,50% 100%,0 100%)}
+.seal-half.r{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%)}
+.envelope.opened .seal-half.l{transform:translate(-55%,45%) rotate(-24deg);opacity:0}
+.envelope.opened .seal-half.r{transform:translate(55%,45%) rotate(24deg);opacity:0}
+.tap-hint{position:relative;z-index:2;display:flex;align-items:center;gap:calc(var(--pw)*.03);white-space:nowrap;font-family:var(--caps);font-weight:500;
+  font-size:min(.88rem,calc(var(--pw)*.032));letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin:0;transition:opacity .3s ease}
+.tap-hint::before,.tap-hint::after{content:"";width:min(26px,calc(var(--pw)*.06));height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.tap-hint::after{transform:scaleX(-1)}
+.tap-hint span{animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+.env-fade{transition:opacity .4s ease}
+.envelope.opened ~ .tap-hint, .env-stage:has(.envelope.opened) + .tap-hint{opacity:0;pointer-events:none}
+
+/* ================= Hero ================= */
+.hero{--ban:clamp(300px,50.3vw,80vh);position:relative;padding-top:calc(var(--ban)*.74)}
+/* watercolor garden banner; its edges and bottom fade into the page paper */
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:var(--ban);z-index:0;pointer-events:none;
+  background:url('hero-garden.jpg') center top/cover no-repeat;
+  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 78%,transparent),linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);
+  mask-composite:intersect}
+.hero-logo{display:block;width:clamp(120px,22vw,170px);height:auto;margin:0 auto 4px;position:relative;z-index:1}
+.couple{font-family:var(--caps);font-weight:500;font-size:clamp(2.1rem,8vw,3rem);line-height:1.15;margin:10px 0 0;color:var(--ink)}
+.couple .weds{font-family:var(--script);font-style:normal;font-size:1.1em;color:var(--gold);vertical-align:middle;margin:0 .2em}
+.scratch-box{position:relative;width:min(100%,360px);margin:28px auto 0;aspect-ratio:2.3;border-radius:16px;overflow:hidden;
+  background:rgba(255,255,255,.6);border:1px solid var(--gold-soft)}
+.scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.scratch-under .day{font-family:var(--serif);font-size:clamp(1.6rem,6vw,2.1rem);font-weight:500;color:var(--ink);line-height:1.25}
+.scratch-under .small{font-family:var(--caps);font-weight:500;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s ease}
+#scratchCanvas.done{opacity:0;pointer-events:none}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,380px);margin:24px auto 0}
+.countdown div{border-top:1px solid var(--gold-soft);padding-top:8px}
+.countdown b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.7rem,6.5vw,2.2rem);line-height:1.1}
+.countdown span{font-family:var(--caps);font-weight:500;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.cal-link{display:inline-block;margin-top:22px;font-family:var(--caps);font-weight:600;font-size:.9rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:3px}
+.cal-link:hover{color:var(--gold-deep)}
+
+/* ================= Families ================= */
+.fam-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:18px;margin-top:32px}
+.fam h3{font-family:var(--script);font-weight:400;font-size:2.6rem;margin:0;color:var(--ink);line-height:1.1}
+.fam p{margin:4px 0 0;font-size:1.02rem;color:var(--ink-soft)}
+.fam .rel{font-family:var(--caps);font-weight:500;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+.fam-mid{width:1px;align-self:stretch;background:linear-gradient(180deg,transparent,var(--gold-soft),transparent)}
+.blessing{max-width:28rem;margin:14px auto 0;font-style:italic;font-size:1.15rem;color:var(--ink-soft)}
+
+/* ================= Story carousel ================= */
+.carousel{position:relative;margin:30px auto 0;max-width:420px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;padding:0 16px}
+.slide-art{width:100%;aspect-ratio:1/1;max-width:220px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0));border:1px solid var(--gold-soft)}
+.slide-art svg{width:56%;height:56%;color:var(--gold-deep)}
+.slide-art.photo{width:min(100%,250px);max-width:none;aspect-ratio:1/1;border-radius:50%;overflow:hidden;display:block;
+  background:none;border:2px solid rgba(176,138,69,.5);box-shadow:0 14px 30px rgba(110,80,60,.18)}
+.slide-art.photo{position:relative}
+.slide-art.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slide figcaption{font-family:var(--script);font-size:2rem;color:var(--ink);margin-top:14px;line-height:1.15}
+.slide .when{display:block;font-family:var(--caps);font-weight:500;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.slide .desc{font-size:.98rem;color:var(--ink-soft);margin-top:8px}
+.car-btn{position:absolute;top:36%;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-soft);background:rgba(251,248,244,.9);
+  color:var(--ink);font-size:1.2rem;cursor:pointer;display:grid;place-items:center;z-index:3}
+.car-btn.prev{left:-6px}.car-btn.next{right:-6px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:var(--gold-soft);opacity:.45;cursor:pointer}
+.dots button[aria-current="true"]{opacity:1;background:var(--gold)}
+
+/* ================= Events ================= */
+.events-list{display:grid;gap:52px;margin-top:28px}
+.event .art-wrap{position:relative;width:160px;height:160px;margin:0 auto;border-radius:50%;
+  display:flex;align-items:center;justify-content:center}
+.event .art-wrap svg{width:48%;height:48%;color:var(--gold-deep);position:relative;z-index:1}
+.event .art-wrap.photo{width:min(100%,420px);height:auto;border-radius:18px;overflow:hidden;
+  box-shadow:0 14px 34px rgba(110,80,60,.18);border:1px solid rgba(176,138,69,.35)}
+.event .art-wrap.photo img{display:block;width:100%;height:auto}
+.event .when{font-family:var(--caps);font-weight:500;font-size:.88rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin:14px 0 0}
+.event h3{font-family:var(--script);font-weight:400;font-size:clamp(2.4rem,9vw,3rem);margin:16px 0 0;line-height:1.1;color:var(--ink)}
+.event .meta{font-size:1.08rem;color:var(--ink-soft);margin:-6px 0 0}
+.event a{display:inline-block;margin-top:12px;font-family:var(--caps);font-weight:600;font-size:.84rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+/* ================= Venue ================= */
+.venue-card{position:relative;z-index:2;max-width:440px;margin:0 auto;background:rgba(255,255,255,.72);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #EFE4DC;border-radius:20px;padding:26px 22px 22px;box-shadow:0 14px 36px rgba(90,70,90,.1)}
+.vc-date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px}
+.vc-date .side{font-family:var(--caps);font-weight:500;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.vc-date .side:first-child{text-align:right}.vc-date .side:last-child{text-align:left}
+.vc-date b{font-family:var(--serif);font-weight:500;font-size:3.4rem;line-height:1;color:var(--ink);padding-inline:14px;border-inline:1px solid var(--gold-soft)}
+.vc-name{font-family:var(--caps);font-size:1.6rem;font-weight:500;letter-spacing:.1em;margin:16px 0 0;color:var(--ink)}
+.vc-addr{font-size:.98rem;color:var(--ink-soft);margin:4px auto 0;max-width:24rem}
+.btn-cal{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;background:var(--ink);color:#fff;
+  text-decoration:none;border-radius:40px;padding:12px;font-family:var(--caps);font-weight:600;font-size:.88rem;letter-spacing:.18em;text-transform:uppercase}
+.map-card{position:relative;z-index:2;max-width:440px;margin:18px auto 0;background:#fff;border:1px solid #EFE4DC;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(90,70,90,.08);text-align:left}
+.map-card iframe{display:block;width:100%;height:220px;border:0}
+.map-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+.map-foot b{display:block;font-family:var(--caps);font-weight:500;font-size:1.15rem;letter-spacing:.05em}
+.map-foot span{display:block;font-size:.9rem;color:var(--muted)}
+.btn-dir{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--gold-soft);border-radius:40px;padding:9px 16px;
+  font-family:var(--caps);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:var(--paper)}
+.travel{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px;margin:18px auto 0;text-align:left}
+.travel div{background:rgba(255,255,255,.62);border:1px solid #EFE4DC;border-radius:16px;padding:16px}
+.travel .ic{width:34px;height:34px;border-radius:50%;background:#F6EDEF;display:grid;place-items:center;color:var(--ink);margin-bottom:10px}
+.travel .ic svg{width:17px;height:17px}
+.travel h4{font-family:var(--caps);font-weight:500;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0}
+.travel p{margin:4px 0 0;font-weight:600;font-size:1.08rem;line-height:1.25;color:var(--ink)}
+.travel small{display:block;margin-top:6px;font-size:.92rem;color:var(--ink-soft);line-height:1.35}
+
+/* ================= RSVP ================= */
+.rsvp-card{position:relative;z-index:2;max-width:420px;margin:30px auto 0;background:rgba(255,255,255,.78);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:120px 120px 16px 16px;padding:36px 24px 28px;
+  text-align:left;box-shadow:0 14px 40px rgba(90,70,90,.1);border:1px solid #EFE4DC}
+.rsvp-card .mono{width:50px;height:50px;font-size:1.3rem;margin-bottom:6px}
+.rsvp-card h3{text-align:center;font-family:var(--caps);font-weight:500;letter-spacing:.28em;font-size:1.65rem;margin:0 0 16px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field>label,.field>.lbl{font-family:var(--caps);font-weight:500;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+input[type=text]{font:inherit;font-size:1.02rem;color:var(--ink);border:1px solid #E3D8DA;border-radius:8px;padding:10px 12px;background:rgba(251,248,244,.9);width:100%}
+input[type=text]:focus-visible{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;padding:9px 6px;border:1px solid #D8CCD0;border-radius:8px;font-size:.98rem;cursor:pointer;color:var(--ink)}
+.seg input:checked+label{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stepper{display:grid;grid-template-columns:42px 1fr 42px;border:1px solid #E3D8DA;border-radius:8px;overflow:hidden}
+.stepper button{border:0;background:#F6EDEF;color:var(--ink);font-size:1.15rem;cursor:pointer}
+.stepper output{text-align:center;padding:8px;font-size:1.25rem;font-weight:500}
+.checks{display:grid;gap:8px}
+.checks label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #EADFD6;border-radius:8px;font-size:1rem;cursor:pointer;background:rgba(255,255,255,.5)}
+.checks label span{margin-left:auto;font-family:var(--caps);font-size:.78rem;letter-spacing:.1em;color:var(--muted)}
+.checks input{accent-color:var(--ink);width:16px;height:16px}
+.send{width:100%;border:0;border-radius:8px;background:var(--ink);color:#fff;font-family:var(--caps);font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;font-size:.92rem;padding:13px;cursor:pointer;margin-top:4px}
+.send:hover{background:#4E4970}
+.rsvp-note{font-size:.92rem;color:var(--muted);text-align:center;margin:12px 0 0;font-style:italic}
+.err{color:#A2394A;font-size:.92rem;margin:-6px 0 10px;min-height:1em}
+.rsvp-done{text-align:center}
+.rsvp-done p{margin:0}
+.rsvp-done .script{font-family:var(--script);font-size:2.4rem;color:var(--ink)}
+.rsvp-done .sub{font-style:italic;color:var(--ink-soft);font-size:1.05rem}
+.rsvp-done .wa-list{display:flex;flex-direction:column;align-items:center;gap:0}
+.rsvp-done a{display:inline-block;margin-top:14px;background:#2F7A55;color:#fff;text-decoration:none;padding:12px 18px;
+  border-radius:8px;font-family:var(--caps);font-weight:600;font-size:.88rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* ================= Footer & effects ================= */
+footer{position:relative;padding-block:60px 90px;text-align:center}
+footer .foot-logo{display:block;width:clamp(110px,20vw,150px);height:auto;margin:0 auto 6px}
+footer .script{font-family:var(--script);font-size:clamp(2.4rem,9vw,3.1rem);color:var(--ink);margin:10px 0 0}
+footer .tag{font-family:var(--caps);font-weight:600;font-size:1.05rem;letter-spacing:.12em;color:var(--gold-deep);margin:0}
+#confetti,#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#confetti{z-index:60}#petals{z-index:4}
+.music-btn{position:fixed;right:16px;bottom:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--gold-soft);background:rgba(251,248,244,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 6px 18px rgba(110,80,60,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.music-btn[hidden]{display:none}
+.music-btn svg{width:22px;height:22px}
+.music-btn .ic-off,.music-btn.off .ic-on{display:none}
+.music-btn.off .ic-off{display:block}
+.fade{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.fade.seen{opacity:1;transform:none}
+
+@media (max-width:560px){
+  .fam-grid{grid-template-columns:1fr;gap:26px}
+  .fam-mid{width:56px;height:1px;justify-self:center}
+  .travel{grid-template-columns:1fr}
+  section{padding-block:60px}
+  .env-top{width:100%;padding-inline:12px}
+  .env-top .names{max-width:100%;font-size:min(3.2rem,calc(var(--pw)*.105))}
+  .fl-tl{width:calc(300*var(--u));height:calc(314*var(--u))}
+  .fl-bl{width:calc(300*var(--u));height:calc(331*var(--u))}
+  .fl-br{width:calc(250*var(--u));height:calc(306*var(--u))}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- ================= Envelope cover ================= -->
+<div id="envelope-screen">
+  <div class="env-art" aria-hidden="true">
+    <div class="env-flower fl-tl"></div>
+    <div class="env-flower fl-bl"></div>
+    <div class="env-flower fl-br"></div>
+  </div>
+  <div class="env-frame" aria-hidden="true"></div>
+
+  <div class="env-top">
+    <p class="eyebrow">The wedding celebration of</p>
+    <p class="names foil">Akhil &amp; Bhavani</p>
+    <p class="meta"><span>11 &middot; 02 &middot; 2027</span><i></i><span>Vizianagaram</span></p>
+  </div>
+
+  <div class="env-stage">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the invitation">
+      <div class="envelope-back"></div>
+      <div class="flap flap-right"></div>
+      <div class="flap flap-bottom"></div>
+      <div class="flap flap-left"></div>
+      <div class="invitation-card">
+        <p class="l-small">Together with their families</p>
+        <p class="l-script">Akhil &amp; Bhavani</p>
+        <p class="l-small">request the pleasure of your company</p>
+      </div>
+      <div class="flap flap-top"></div>
+      <div class="seal-wrap">
+        <div class="seal-half l"></div>
+        <div class="seal-half r"></div>
+      </div>
+    </div>
+  </div>
+  <p class="tap-hint" id="tapHint"><span>Tap the seal to open</span></p>
+</div>
+
+<main id="top">
+
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <img class="hero-logo" src="logo.png" alt="A &amp; B monogram">
+      <p class="eyebrow">Together with their families</p>
+      <h1 class="couple foil">Akhil Venkat<span class="weds">weds</span>Durga Bhavani</h1>
+      <div class="ornament" aria-hidden="true"><span>&#10022;</span></div>
+      <p class="eyebrow">We are getting married</p>
+
+      <div class="scratch-box" id="scratchWrap">
+        <div class="scratch-under">
+          <span class="small">Thursday</span>
+          <span class="day">11th February 2027</span>
+          <span class="small">Vizianagaram, Andhra Pradesh</span>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch card. Drag across it to reveal the wedding date"></canvas>
+      </div>
+
+      <div class="countdown" aria-label="Countdown to the wedding">
+        <div><b id="cd-d">00</b><span>Days</span></div>
+        <div><b id="cd-h">00</b><span>Hours</span></div>
+        <div><b id="cd-m">00</b><span>Minutes</span></div>
+        <div><b id="cd-s">00</b><span>Seconds</span></div>
+      </div>
+      <a class="cal-link" id="cal-link-hero" target="_blank" rel="noopener">Add to Google Calendar</a>
+    </div>
+  </section>
+
+  <!-- ================= Families ================= -->
+  <section class="fade art-a" id="families">
+    <div class="wrap">
+      <h2>Two families, one promise</h2>
+      <p class="blessing">With the blessings of our elders, we invite you to celebrate the beginning of our forever.</p>
+      <div class="ornament" aria-hidden="true"><span>&#10022;</span></div>
+      <div class="fam-grid">
+        <div class="fam">
+          <h3>Akhil Venkat</h3>
+          <p class="rel">Son of</p>
+          <p>Prof. V. V. Subba Rao &amp; Smt. V. Lakshmi</p>
+        </div>
+        <div class="fam-mid" aria-hidden="true"></div>
+        <div class="fam">
+          <h3>Durga Bhavani</h3>
+          <p class="rel">Daughter of</p>
+          <p>Sri L. Srinivasa Rao &amp; Smt. L. Venkata Padmavathi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Our Story ================= -->
+  <section class="fade art-b" id="story">
+    <div class="wrap">
+      <p class="eyebrow">A union woven by faith, family &amp; destiny</p>
+      <h2>Our Story</h2>
+      <div class="ornament" aria-hidden="true"><span>&#10022;</span></div>
+      <div class="carousel">
+        <button class="car-btn prev" id="storyPrev" aria-label="Previous">&#8249;</button>
+        <div class="track" id="storyTrack"></div>
+        <button class="car-btn next" id="storyNext" aria-label="Next">&#8250;</button>
+      </div>
+      <div class="dots" id="storyDots"></div>
+    </div>
+  </section>
+
+  <!-- ================= Schedule of Events ================= -->
+  <section class="fade art-a" id="events">
+    <div class="wrap">
+      <p class="eyebrow">Join us as we celebrate</p>
+      <h2>Schedule of Events</h2>
+      <div class="ornament" aria-hidden="true"><span>&#10022;</span></div>
+      <div class="events-list" id="eventsList"></div>
+    </div>
+  </section>
+
+  <!-- ================= Venue ================= -->
+  <section class="fade art-b" id="venue">
+    <div class="wrap">
+      <p class="eyebrow">Getting there</p>
+      <h2>The Venue</h2>
+      <div class="ornament" aria-hidden="true"><span>&#10022;</span></div>
+
+      <div class="venue-card">
+        <div class="vc-date">
+          <span class="side">February<br>2027</span>
+          <b>11</b>
+          <span class="side">11:00 AM<br>onwards</span>
+        </div>
+        <p class="vc-name">Vice Chancellor's Residence</p>
+        <p class="vc-addr">592F+G64, Dwarapudi, Vizianagaram, Andhra Pradesh 535003</p>
+        <a class="btn-cal" id="cal-link-venue" target="_blank" rel="noopener">Add to calendar</a>
+      </div>
+
+      <div class="map-card">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=592F%2BG64,+Dwarapudi,+Vizianagaram,+Andhra+Pradesh+535003&output=embed"></iframe>
+        <div class="map-foot">
+          <div><b>Vice Chancellor's Residence</b><span>Dwarapudi, Vizianagaram</span></div>
+          <a class="btn-dir" id="dir-link" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </div>
+
+      <div class="travel">
+        <div>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 12 3 9.5l1.5-1.5 8 1 3.5-4a1.8 1.8 0 0 1 2.5 2.5l-4 3.5 1 8-1.5 1.5L12 13l-3 3v2.5L7.5 20l-1-3-3-1L5 14.5h2.5z"/></svg></span>
+          <h4>Nearest Airport</h4>
+          <p>Alluri Sitarama Raju International Airport, Bhogapuram (VTZ)</p>
+          <small>About 30 km by car</small>
+        </div>
+        <div>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M9 17l-2 4M15 17l2 4"/><circle cx="9" cy="13.5" r=".8"/><circle cx="15" cy="13.5" r=".8"/></svg></span>
+          <h4>Railway Station</h4>
+          <p>Vizianagaram Junction</p>
+          <small>About 9 km by car</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RSVP ================= -->
+  <section class="fade art-a" id="rsvp">
+    <div class="wrap">
+      <p class="eyebrow">We can't wait to celebrate with you</p>
+      <h2>Will you join us?</h2>
+      <div class="rsvp-card" id="rsvpCard">
+        <form id="rsvpForm" novalidate>
+          <div class="mono"><b class="foil">A&nbsp;B</b></div>
+          <h3>RSVP</h3>
+          <div class="field">
+            <label for="rName">Full name</label>
+            <input type="text" id="rName" autocomplete="name" placeholder="Enter your name">
+          </div>
+          <p class="err" id="rErr" role="alert"></p>
+          <div class="field">
+            <span class="lbl">Will you be attending?</span>
+            <div class="seg">
+              <input type="radio" name="attend" id="rYes" value="yes" checked><label for="rYes">Joyfully accept</label>
+              <input type="radio" name="attend" id="rNo" value="no"><label for="rNo">Regretfully decline</label>
+            </div>
+          </div>
+          <div id="attendExtra">
+            <div class="field">
+              <span class="lbl">Number of guests</span>
+              <div class="stepper">
+                <button type="button" id="gMinus" aria-label="Fewer guests">&minus;</button>
+                <output id="gCount" aria-live="polite">1</output>
+                <button type="button" id="gPlus" aria-label="More guests">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="lbl">Events you'll be joining</span>
+              <div class="checks" id="rEvents"></div>
+            </div>
+          </div>
+          <button class="send" type="submit">Send RSVP on WhatsApp</button>
+          <p class="rsvp-note">Your reply opens in WhatsApp, ready to send to the family.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade art-b">
+    <div class="wrap">
+      <img class="foot-logo" src="logo.png" alt="Akhil &amp; Bhavani monogram">
+      <p class="eyebrow">Until our forever begins</p>
+      <p class="script">Akhil &amp; Bhavani</p>
+      <div class="ornament" aria-hidden="true"><span>&#10022;</span></div>
+      <p class="tag">See you there! &middot; 11th February 2027</p>
+    </div>
+  </footer>
+
+</main>
+
+<audio id="bgm" loop preload="none"></audio>
+<button id="musicBtn" class="music-btn" type="button" aria-label="Mute music" aria-pressed="true" hidden>
+  <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+</button>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  /* ============================================================
+     EDIT THESE before publishing
+     ============================================================ */
+  const CONFIG = {
+    GROOM: "Akhil Venkat",
+    BRIDE: "Durga Bhavani",
+    WEDDING_START: "2027-02-11T11:00:00+05:30",
+    WEDDING_END: "2027-02-11T13:00:00+05:30",
+    VENUE_NAME: "Vice Chancellor's Residence",
+    VENUE_ADDRESS: "592F+G64, Dwarapudi, Vizianagaram, Andhra Pradesh 535003",
+    WHATSAPP_NUMBERS: [
+      { number: "+46704750153", label: "+46 70 475 0153" },
+      { number: "+917032761555", label: "+91 70327 61555" }
+    ]
+  };
+
+  const EVENTS = [
+    {name:"Mehendi", when:"Tuesday &middot; 9th February 2027", time:"3:30 PM onwards", venue:CONFIG.VENUE_NAME, short:"9 Feb", img:"mehendi.jpg",
+     icon:'<path d="M12 2c2 3 5 5 5 9a5 5 0 0 1-10 0c0-4 3-6 5-9Z"/><path d="M9 13c0 3 1.5 5 3 7"/>'},
+    {name:"Haldi", when:"Wednesday &middot; 10th February 2027", time:"9:00 AM onwards", venue:CONFIG.VENUE_NAME, short:"10 Feb", img:"haldi.jpg",
+     icon:'<circle cx="12" cy="13" r="6"/><path d="M12 7V4M8 5l1 2M16 5l-1 2"/>'},
+    {name:"Sangeet", when:"Wednesday &middot; 10th February 2027", time:"7:00 PM onwards", venue:CONFIG.VENUE_NAME, short:"10 Feb", img:"sangeet.jpg",
+     icon:'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/>'},
+    {name:"Wedding", when:"Thursday &middot; 11th February 2027", time:"11:00 AM &middot; Muhurtham", venue:CONFIG.VENUE_NAME, short:"11 Feb", img:"wedding.jpg",
+     icon:'<path d="M12 21s-7-4.6-9.5-9.2C.8 8 3 4.5 6.5 4.5 9 4.5 10.6 6 12 7.5 13.4 6 15 4.5 17.5 4.5 21 4.5 23.2 8 21.5 11.8 19 16.4 12 21 12 21Z"/>'},
+    {name:"Reception", when:"Thursday &middot; 11th February 2027", time:"1:00 PM &middot; Lunch onwards", venue:CONFIG.VENUE_NAME, short:"11 Feb", img:"reception.jpg",
+     icon:'<path d="M12 3v5M7 20h10M9 20c0-4-6-5-6-10a9 9 0 0 1 18 0c0 5-6 6-6 10"/>'}
+  ];
+
+  const STORY = [
+    {when:"Where it began", cap:"Two Families, One Hope",
+     desc:"Our parents came together with a gentle hope, believing that two families bound by shared values could one day be united.", img:"families.jpg",
+     icon:'<path d="M12 21s-7-4.6-9.5-9.2C.8 8 3 4.5 6.5 4.5 9 4.5 10.6 6 12 7.5 13.4 6 15 4.5 17.5 4.5 21 4.5 23.2 8 21.5 11.8 19 16.4 12 21 12 21Z"/>'},
+    {when:"Soon after", cap:"The First Meeting",
+     desc:"With our elders beside us, we met for the first time, a few quiet words that felt like the start of something right.", img:"story-meeting.jpg", pos:"50% 0",
+     icon:'<path d="M8 12h8M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3"/>'},
+    {when:"The decision", cap:"Our Hearts Said Yes",
+     desc:"What began as our parents&rsquo; wish soon became our own, a choice made with trust, respect and calm certainty.", img:"story-yes.jpg",
+     icon:'<path d="M12 21s-7-4.6-9.5-9.2C.8 8 3 4.5 6.5 4.5 9 4.5 10.6 6 12 7.5 13.4 6 15 4.5 17.5 4.5 21 4.5 23.2 8 21.5 11.8 19 16.4 12 21 12 21Z"/>'},
+    {when:"The blessing", cap:"Betrothed, With Blessings",
+     desc:"Rings were exchanged and elders showered us with blessings, the moment our two families truly became one.", img:"story-rings.jpg",
+     icon:'<circle cx="8.5" cy="14" r="4"/><circle cx="15.5" cy="14" r="4"/><path d="M12 6V3"/>'},
+    {when:"11th February 2027", cap:"Our Wedding Day",
+         desc:"The day our families&rsquo; hopes and our own hearts finally come together, and we&rsquo;d love for you to be there.", img:"wedding-day.jpg",
+     icon:'<path d="M12 3v5M7 20h10M9 20c0-4-6-5-6-10a9 9 0 0 1 18 0c0 5-6 6-6 10"/>'}
+  ];
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  /* ============================================================
+     INTRO — tap the envelope seal to open it
+     ============================================================ */
+  (function initEnvelope(){
+    const screen = $("#envelope-screen");
+    const envelope = $("#envelope");
+    const tapHint = $("#tapHint");
+    if (!screen || !envelope) return;
+
+    document.documentElement.classList.add("intro-lock");
+    document.body.classList.add("intro-lock");
+
+    let opened = false;
+
+    /* Background music: starts when the seal is opened (a tap is required for browsers to allow sound).
+       It is looped with the Web Audio API so the repeat is sample-accurate (no gap or drop); the audio
+       file itself is built to loop seamlessly. A plain <audio loop> is the fallback if Web Audio fails. */
+    const fallbackEl = $("#bgm"), musicBtn = $("#musicBtn");
+    const MUSIC_URL = "wedding-loop.mp3", MUSIC_VOLUME = 0.6;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let wantMusic = true, actx = null, gain = null, buf = null, node = null, useFallback = !AC, suspendTimer = 0;
+
+    function setMusicUI(on){
+      if (!musicBtn) return;
+      musicBtn.classList.toggle("off", !on);
+      musicBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      musicBtn.setAttribute("aria-label", on ? "Mute music" : "Play music");
+    }
+    function rampTo(v, secs){
+      const t = actx.currentTime;
+      gain.gain.cancelScheduledValues(t);
+      gain.gain.setValueAtTime(gain.gain.value, t);
+      gain.gain.linearRampToValueAtTime(v, t + secs);
+    }
+    function beginLoop(){
+      if (node || !buf) return;
+      node = actx.createBufferSource();
+      node.buffer = buf;
+      node.loop = true;
+      node.connect(gain);
+      node.start();
+    }
+    function startFallback(){
+      if (!fallbackEl) return;
+      if (!fallbackEl.getAttribute("src")) fallbackEl.src = MUSIC_URL;
+      fallbackEl.volume = MUSIC_VOLUME;
+      fallbackEl.play().then(() => setMusicUI(true)).catch(() => setMusicUI(false));
+    }
+    function playMusic(fadeSecs){
+      if (useFallback) { startFallback(); return; }
+      clearTimeout(suspendTimer);
+      actx.resume();
+      beginLoop();
+      rampTo(MUSIC_VOLUME, fadeSecs);
+      setMusicUI(true);
+    }
+    function stopMusic(){
+      if (useFallback) { if (fallbackEl) fallbackEl.pause(); setMusicUI(false); return; }
+      rampTo(0, 0.15);
+      suspendTimer = setTimeout(() => actx.suspend(), 200);
+      setMusicUI(false);
+    }
+
+    if (AC && musicBtn) {
+      try {
+        actx = new AC();
+        gain = actx.createGain();
+        gain.gain.value = 0;
+        gain.connect(actx.destination);
+        fetch(MUSIC_URL)
+          .then(r => r.arrayBuffer())
+          .then(ab => new Promise((ok, fail) => actx.decodeAudioData(ab, ok, fail)))
+          .then(b => { buf = b; if (opened && wantMusic) beginLoop(); })
+          .catch(() => { useFallback = true; if (opened && wantMusic) startFallback(); });
+      } catch (e) { useFallback = true; }
+    }
+    if (musicBtn) {
+      musicBtn.addEventListener("click", () => {
+        const playing = useFallback ? (fallbackEl && !fallbackEl.paused) : (actx.state === "running" && gain.gain.value > 0.01);
+        if (playing) { wantMusic = false; stopMusic(); }
+        else { wantMusic = true; playMusic(0.3); }
+      });
+      // pause when the guest switches tabs/apps, resume on return unless they muted it
+      document.addEventListener("visibilitychange", () => {
+        if (!opened) return;
+        if (document.hidden) { if (useFallback) { if (fallbackEl) fallbackEl.pause(); } else actx.suspend(); }
+        else if (wantMusic) { if (useFallback) startFallback(); else actx.resume(); }
+      });
+    }
+
+    function openEnvelope(){
+      if (opened) return;
+      opened = true;
+      playMusic(1.2);
+      if (musicBtn) musicBtn.hidden = false;
+      envelope.classList.add("opened");
+      if (tapHint) tapHint.style.opacity = "0";
+      setTimeout(() => {
+        screen.classList.add("gone");
+        document.documentElement.classList.remove("intro-lock");
+        document.body.classList.remove("intro-lock");
+      }, reduce ? 50 : 1600);
+    }
+    envelope.addEventListener("click", openEnvelope);
+    envelope.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); } });
+  })();
+
+  /* ============================================================
+     SCRATCH-TO-REVEAL date card
+     ============================================================ */
+  (function initScratch(){
+    const canvas = $("#scratchCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    let drawing = false, done = false, last = null, moves = 0;
+
+    function paintCover(){
+      const w = canvas.width, h = canvas.height;
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, "#E9B9C2"); g.addColorStop(.55, "#DDB7C9"); g.addColorStop(1, "#D6B67C");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(255,248,230,.8)"; ctx.lineWidth = 1 * (w / canvas.clientWidth);
+      ctx.strokeRect(8, 8, w - 16, h - 16);
+      ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const dpr = w / canvas.clientWidth;
+      ctx.font = `600 ${17 * dpr}px "Cormorant SC", Georgia, serif`;
+      ctx.fillText("\u2726  SCRATCH TO REVEAL  \u2726", w / 2, h / 2 - 11 * dpr);
+      ctx.font = `italic 500 ${18 * dpr}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillStyle = "#FFF6E6"; ctx.fillText("our special day", w / 2, h / 2 + 15 * dpr);
+    }
+    function sizeCanvas(){
+      if (done) return;
+      const r = canvas.getBoundingClientRect();
+      if (!r.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(r.width * dpr);
+      canvas.height = Math.round(r.height * dpr);
+      paintCover();
+    }
+    function pos(e){
+      const r = canvas.getBoundingClientRect();
+      const d = canvas.width / r.width;
+      return { x: (e.clientX - r.left) * d, y: (e.clientY - r.top) * d };
+    }
+    function scratchAt(p){
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = canvas.width * 0.11;
+      ctx.beginPath(); ctx.moveTo((last || p).x, (last || p).y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      last = p;
+      if (++moves % 8 === 0) check();
+    }
+    function check(){
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let clear = 0, total = 0;
+      for (let i = 3; i < data.length; i += 64) { total++; if (data[i] === 0) clear++; }
+      if (clear / total > 0.45) finish();
+    }
+    function finish(){
+      if (done) return;
+      done = true;
+      canvas.classList.add("done");
+      launchConfetti(canvas);
+    }
+    canvas.addEventListener("pointerdown", e => { drawing = true; last = null; canvas.setPointerCapture(e.pointerId); scratchAt(pos(e)); });
+    canvas.addEventListener("pointermove", e => { if (drawing) scratchAt(pos(e)); });
+    ["pointerup", "pointercancel"].forEach(t => canvas.addEventListener(t, () => { drawing = false; last = null; }));
+    window.addEventListener("resize", () => { if (!done) sizeCanvas(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!done) sizeCanvas(); });
+    sizeCanvas();
+  })();
+
+  /* ============================================================
+     COUNTDOWN + GOOGLE CALENDAR LINKS
+     ============================================================ */
+  const target = new Date(CONFIG.WEDDING_START).getTime();
+  const pad = n => String(n).padStart(2, "0");
+  function tick(){
+    let d = Math.max(0, target - Date.now());
+    const days = Math.floor(d / 864e5); d -= days * 864e5;
+    const h = Math.floor(d / 36e5); d -= h * 36e5;
+    const m = Math.floor(d / 6e4); d -= m * 6e4;
+    const s = Math.floor(d / 1e3);
+    $("#cd-d").textContent = pad(days); $("#cd-h").textContent = pad(h);
+    $("#cd-m").textContent = pad(m); $("#cd-s").textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  function toGCalUTC(iso){ return new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+  function gcalLink(title, start, end, location, details){
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(title) +
+      "&dates=" + toGCalUTC(start) + "/" + toGCalUTC(end) +
+      "&location=" + encodeURIComponent(location) +
+      "&details=" + encodeURIComponent(details);
+  }
+  const calURL = gcalLink(
+    `${CONFIG.GROOM} & ${CONFIG.BRIDE} — Wedding`,
+    CONFIG.WEDDING_START, CONFIG.WEDDING_END,
+    `${CONFIG.VENUE_NAME}, ${CONFIG.VENUE_ADDRESS}`,
+    "We can't wait to celebrate with you."
+  );
+  $("#cal-link-hero").href = calURL;
+  $("#cal-link-venue").href = calURL;
+  $("#dir-link").href = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(CONFIG.VENUE_ADDRESS);
+
+  /* ============================================================
+     OUR STORY — carousel
+     ============================================================ */
+  (function initStory(){
+    const track = $("#storyTrack"), dots = $("#storyDots");
+    if (!track) return;
+    track.innerHTML = STORY.map(s => `
+      <div class="slide">
+        <figure>
+          ${s.img
+            ? `<div class="slide-art photo"><img src="${s.img}" alt="${esc(s.cap)}"${s.pos ? ` style="object-position:${s.pos}"` : ""} loading="lazy"></div>`
+            : `<div class="slide-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${s.icon}</svg></div>`}
+          <figcaption>${s.cap}</figcaption>
+          <span class="when">${s.when}</span>
+          <p class="desc">${s.desc}</p>
+        </figure>
+      </div>`).join("");
+    STORY.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", "Slide " + (i + 1));
+      b.addEventListener("click", () => go(i));
+      dots.appendChild(b);
+    });
+    let cur = 0;
+    function go(i){ cur = (i + STORY.length) % STORY.length; track.scrollTo({ left: track.clientWidth * cur, behavior: reduce ? "auto" : "smooth" }); }
+    function syncDots(){ cur = Math.round(track.scrollLeft / track.clientWidth); [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === cur)); }
+    track.addEventListener("scroll", () => { clearTimeout(track._t); track._t = setTimeout(syncDots, 80); });
+    $("#storyPrev").addEventListener("click", () => go(cur - 1));
+    $("#storyNext").addEventListener("click", () => go(cur + 1));
+    syncDots();
+  })();
+
+  /* ============================================================
+     SCHEDULE OF EVENTS
+     ============================================================ */
+  (function initEvents(){
+    const list = $("#eventsList");
+    if (!list) return;
+    list.innerHTML = EVENTS.map(ev => `
+      <article class="event">
+        ${ev.img
+          ? `<div class="art-wrap photo"><img src="${ev.img}" alt="${ev.name} celebration illustration" loading="lazy"></div>`
+          : `<div class="art-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${ev.icon}</svg></div>`}
+        <p class="when">${ev.when}</p>
+        <h3 class="foil">${ev.name}</h3>
+        <p class="meta">${ev.time} &middot; ${ev.venue}</p>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(CONFIG.VENUE_ADDRESS)}" target="_blank" rel="noopener">Get directions</a>
+      </article>`).join("");
+  })();
+
+  /* ============================================================
+     RSVP
+     ============================================================ */
+  (function initRSVP(){
+    const chk = $("#rEvents");
+    if (!chk) return;
+    EVENTS.forEach((ev, i) => {
+      const l = document.createElement("label");
+      l.innerHTML = `<input type="checkbox" id="ev-${i}" value="${ev.name}" checked> ${ev.name} <span>${ev.short}</span>`;
+      chk.appendChild(l);
+    });
+
+    let guests = 1;
+    const gOut = $("#gCount");
+    $("#gMinus").addEventListener("click", () => { guests = Math.max(1, guests - 1); gOut.textContent = guests; });
+    $("#gPlus").addEventListener("click", () => { guests = Math.min(15, guests + 1); gOut.textContent = guests; });
+    document.querySelectorAll('input[name=attend]').forEach(r => r.addEventListener("change", () => { $("#attendExtra").hidden = $("#rNo").checked; }));
+
+    $("#rsvpForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("#rName").value.trim();
+      if (!name) { $("#rErr").textContent = "Please add your name so the family knows who is replying."; $("#rName").focus(); return; }
+      $("#rErr").textContent = "";
+      const yes = $("#rYes").checked;
+      const evs = [...chk.querySelectorAll("input:checked")].map(i => i.value);
+      const msg = yes
+        ? `RSVP for ${CONFIG.GROOM} & ${CONFIG.BRIDE}'s wedding\n\nName: ${name}\nAttending: Joyfully accept\nGuests: ${guests}\nEvents: ${evs.length ? evs.join(", ") : "None selected"}`
+        : `RSVP for ${CONFIG.GROOM} & ${CONFIG.BRIDE}'s wedding\n\nName: ${name}\nAttending: Regretfully decline\nSending our love and blessings.`;
+      const links = CONFIG.WHATSAPP_NUMBERS.map(n =>
+        `<a href="https://wa.me/${n.number.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send to ${n.label}</a>`).join("");
+      const card = $("#rsvpCard");
+      card.innerHTML = `<div class="rsvp-done">
+          <div class="mono" style="width:50px;height:50px;margin:0 auto"><b class="foil">A&nbsp;B</b></div>
+          <p class="script">${yes ? "See you there!" : "You'll be missed"}</p>
+          <p class="sub">${yes ? "Thank you, " + esc(name) + ". Tap below to send your RSVP to the family on WhatsApp." : "Thank you for letting us know. Tap below to send your note on WhatsApp."}</p>
+          <div class="wa-list">${links}</div>
+        </div>`;
+      if (yes) launchConfetti(card);
+    });
+  })();
+
+  /* ============================================================
+     CONFETTI (canvas-based burst)
+     ============================================================ */
+  function launchConfetti(fromEl){
+    if (reduce) return;
+    const c = $("#confetti"), x = c.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = window.innerWidth * dpr; c.height = window.innerHeight * dpr;
+    const cols = ["#B08A45", "#D8BF8A", "#EDB8C0", "#CFC4E4", "#F4CDB0", "#B5CDB7"];
+    const r = fromEl.getBoundingClientRect();
+    const ox = (r.left + r.width / 2) * dpr, oy = (r.top + r.height / 2) * dpr;
+    const P = Array.from({ length: 140 }, () => {
+      const a = Math.random() * Math.PI * 2, s = (Math.random() * 9 + 4) * dpr;
+      return { x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6 * dpr, w: (Math.random() * 6 + 4) * dpr, h: (Math.random() * 4 + 3) * dpr, rot: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] };
+    });
+    const t0 = performance.now();
+    (function frame(t){
+      const el = t - t0; x.clearRect(0, 0, c.width, c.height);
+      P.forEach(p => {
+        p.vy += 0.22 * dpr; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.globalAlpha = Math.max(0, 1 - el / 4000); x.fillStyle = p.c;
+        x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+      });
+      if (el < 4000) requestAnimationFrame(frame); else x.clearRect(0, 0, c.width, c.height);
+    })(t0);
+  }
+
+  /* ============================================================
+     FALLING PETALS (ambient canvas background)
+     ============================================================ */
+  (function initPetals(){
+    if (reduce) return;
+    const c = $("#petals"), x = c.getContext("2d");
+    const cols = ["#EDB8C0", "#F2C9CF", "#F6EFE8", "#D8BF8A", "#CFC4E4", "#F4CDB0"];
+    let W, H, dpr, P = [];
+    function size(){ dpr = Math.min(window.devicePixelRatio || 1, 2); W = c.width = window.innerWidth * dpr; H = c.height = window.innerHeight * dpr; }
+    function mk(top){
+      return { x: Math.random() * W, y: top ? -20 * dpr : Math.random() * H, s: (Math.random() * 5 + 5) * dpr, vy: (Math.random() * .5 + .35) * dpr, sway: Math.random() * Math.PI * 2, sw: Math.random() * .02 + .008, rot: Math.random() * 6, vr: (Math.random() - .5) * .03, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * .35 + .45 };
+    }
+    size(); window.addEventListener("resize", size);
+    for (let i = 0; i < (window.innerWidth < 520 ? 12 : 20); i++) P.push(mk(false));
+    function frame(){
+      if (!document.hidden){
+        x.clearRect(0, 0, W, H);
+        P.forEach((p, i) => {
+          p.sway += p.sw; p.y += p.vy; p.x += Math.sin(p.sway) * .6 * dpr; p.rot += p.vr;
+          if (p.y > H + 20 * dpr) P[i] = mk(true);
+          x.save(); x.translate(p.x, p.y); x.rotate(p.rot); x.globalAlpha = p.a; x.fillStyle = p.c;
+          x.beginPath(); x.moveTo(0, -p.s);
+          x.bezierCurveTo(p.s * .9, -p.s * .5, p.s * .6, p.s * .7, 0, p.s);
+          x.bezierCurveTo(-p.s * .6, p.s * .7, -p.s * .9, -p.s * .5, 0, -p.s);
+          x.fill(); x.restore();
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* ============================================================
+     SCROLL REVEAL
+     ============================================================ */
+  if (!reduce && "IntersectionObserver" in window){
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("seen"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    document.querySelectorAll(".fade").forEach(t => io.observe(t));
+  } else {
+    document.querySelectorAll(".fade").forEach(t => t.classList.add("seen"));
+  }
+})();
+</script>
+
+</body>
+</html>
